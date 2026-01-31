@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do you want to be my Valentine?</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #f39dba;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        .container {
+            width: 90%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        @media (min-width: 768px) {
+            .container-side {
+                flex-direction: row !important;
+                text-align: left !important;
+            }
+            .text-content {
+                align-items: flex-start !important;
+                text-align: left !important;
+            }
+        }
+        .text-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+        h1 {
+            color: #d32f2f;
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+            min-height: 250px;
+        }
+        #yes-btn {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #no-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        #tx { background-color: #f0d01b; color: white; border: none; padding: 12px 25px; font-size: 1.1rem; border-radius: 5px; cursor: pointer; margin-top: 15px; }
+        ul { font-size: 1.1rem; line-height: 1.6; list-style: none; padding: 0; margin: 15px 0; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <audio id="background-music" loop>
+        <source src="Sanju, Beltran, J Holland - Otro Vuelco al Corazón.m4a" type="audio/mp4">
+    </audio>
+
+    <div id="content" class="container">
+        <p>Tap anywhere to start 🎵</p>
+        <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcjVzNzVzMXV0MjJrOXAxMndvMTZ4amY1OWtrYWh4aHFoOW5paHhnZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1JmGiBtqTuehfYxuy9/giphy.gif" style="width: 300px;">
+        <h1>Would you be my Valentine?❤️</h1>
+        <div class="buttons">
+            <button id="yes-btn" onclick="celebrar()">Yes</button>
+            <button id="no-btn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('background-music');
+        
+        function playMusic() {
+            audio.volume = 0.3; // VOLUMEN BAJADO AL 30%
+            audio.play().catch(e => console.log('Audio error:', e));
+        }
+        document.addEventListener('click', playMusic, { once: true });
+
+        let messageIndex = 0;
+        const messages = ["Are you sure?", "Think again!", "Last chance!", "Pretty please? 🥺", "Don't do this! 💔"];
+
+        function handleNo() {
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.getElementById('yes-btn');
+            
+            noBtn.innerText = messages[messageIndex % messages.length];
+            messageIndex++;
+
+            const currentYesSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentYesSize * 1.5) + 'px';
+            yesBtn.style.padding = (currentYesSize * 0.8) + 'px ' + (currentYesSize * 1.5) + 'px';
+
+            const currentNoSize = parseFloat(window.getComputedStyle(noBtn).fontSize);
+            const newNoSize = currentNoSize * 0.75;
+            if (newNoSize > 5) {
+                noBtn.style.fontSize = newNoSize + 'px';
+                noBtn.style.opacity = (parseFloat(window.getComputedStyle(noBtn).opacity || 1) * 0.8);
+            } else {
+                noBtn.style.display = 'none';
+            }
+        }
+
+        function celebrar() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            document.getElementById('content').innerHTML = `
+                <div class="container container-side">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KztT2c4u8mYYUiMKdJ/giphy.gif" style="width: 350px;">
+                    <div class="text-content">
+                        <h1>YAY! ❤️</h1>
+                        <p style="font-size: 1.4rem;">Maite, you are the only person I can think of that I want to be with me forever and ever🌹</p>
+                        <button id="tx" onclick="mastexto()">Click Me</button>
+                    </div>
+                </div>
+            `;
+            document.body.style.backgroundColor = "#ffcdd2";
+        }
+
+        function mastexto() {
+            document.getElementById('content').innerHTML = `
+                <div class="container container-side">
+                    <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExc3JiNHR5azV3d3dsNzJsbWNzcmhoaGZlcG9oMXVwcTVnem92dWt0eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KmxmoHUGPDjfQXqGgv/giphy.gif" style="width: 300px;">
+                    <div class="text-content">
+                        <h1>This is the plan 😜</h1>
+                        <ul>
+                            <li>🚗 8am - 14/02/2026</li>
+                            <li>👕 Best GYM outfit</li>
+                            <li>🎒 Extra nice clothes in your bag</li>
+                            <li>🥳 Surprise mode: ON 😊</li>
+                            <li>📱 Full charge battery 🏔️</li>
+                            <li>😘 Just us 💕</li>
+                        </ul>
+                        <button id="tx" onclick="end()">One More Time</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function end() {
+            document.getElementById('content').innerHTML = `
+                <div class="container container-side">
+                    <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExc3JiNHR5azV3d3dsNzJsbWNzcmhoaGZlcG9oMXVwcTVnem92dWt0eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KmxmoHUGPDjfQXqGgv/giphy.gif" style="width: 350px;">
+                    <div class="text-content">
+                        <p style="font-size: 1.6rem; font-weight: bold;">You are important for me, I love you so much and all is because I truly feel it🌹</p>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
